@@ -7,7 +7,7 @@
 # COMMAND ----------
 
 CATALOG = "workspace"          # Databricks Free Edition default catalog
-SCHEMA  = "quake_weather"
+SCHEMA  = "seismic_weather"
 VOLUME  = "landing"
 
 spark.sql(f"CREATE SCHEMA IF NOT EXISTS {CATALOG}.{SCHEMA}")

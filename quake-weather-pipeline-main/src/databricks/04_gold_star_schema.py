@@ -9,7 +9,7 @@
 
 from pyspark.sql import functions as F
 
-CATALOG, SCHEMA = "workspace", "quake_weather"
+CATALOG, SCHEMA = "workspace", "seismic_weather"
 T = lambda name: f"{CATALOG}.{SCHEMA}.{name}"
 
 def save(df, name):

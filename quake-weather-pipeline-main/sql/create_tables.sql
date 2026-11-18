@@ -1,4 +1,4 @@
--- create_tables.sql : normalized (3NF) schema for the Earthquake & Weather pipeline.
+-- create_tables.sql : normalized (3NF) schema for the Seismic & Weather pipeline.
 -- Runs as-is on SQLite (used by src/load_raw.py for local testing).
 -- The Databricks/Delta equivalent lives in sql/databricks_create_tables.sql.
 --
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS earthquake (
     network_id        INTEGER REFERENCES network (network_id),
     region_id         INTEGER REFERENCES region (region_id),
     place_detail      TEXT,
-    event_time_utc    TEXT NOT NULL,                    -- ISO-8601, e.g. 2026-11-28T03:41:12Z
+    event_time_utc    TEXT NOT NULL,                    -- ISO-8601, e.g. 2026-11-18T03:41:12Z
     updated_time_utc  TEXT NOT NULL,                    -- USGS revision time; drives deduplication
     latitude          REAL NOT NULL CHECK (latitude  BETWEEN  -90 AND  90),
     longitude         REAL NOT NULL CHECK (longitude BETWEEN -180 AND 180),

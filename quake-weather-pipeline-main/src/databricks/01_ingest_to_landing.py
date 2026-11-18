@@ -13,7 +13,7 @@ dbutils.widgets.text("feed", "2.5_day")
 dbutils.widgets.text("min_magnitude", "0")
 dbutils.widgets.text("max_events", "50")
 
-CATALOG, SCHEMA, VOLUME = "workspace", "quake_weather", "landing"
+CATALOG, SCHEMA, VOLUME = "workspace", "seismic_weather", "landing"
 LANDING = f"/Volumes/{CATALOG}/{SCHEMA}/{VOLUME}"
 FEED = dbutils.widgets.get("feed")
 MIN_MAG = float(dbutils.widgets.get("min_magnitude"))
@@ -38,7 +38,7 @@ def fetch_json(url, params=None, max_retries=5, base_delay=1.0, max_delay=60.0, 
         retry_after, reason = None, ""
         try:
             r = requests.get(url, params=params, timeout=timeout,
-                             headers={"User-Agent": "quake-weather-pipeline/1.0 (student project)"})
+                             headers={"User-Agent": "seismic-weather-pipeline/1.0 (student project)"})
         except (requests.ConnectionError, requests.Timeout) as exc:
             reason = f"network error: {type(exc).__name__}"
         else:

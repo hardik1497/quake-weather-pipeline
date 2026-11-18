@@ -10,17 +10,17 @@ Everything else is already built and tested. Work top to bottom.
 4. Fill in your name in `README.md`.
 
 ## B. GitHub (5 min)
-1. Create a new empty repo (e.g. `quake-weather-pipeline`), then:  
+1. Create a new empty repo (e.g. `seismic-weather-pipeline`), then:  
    `git init && git add . && git commit -m "Track A pipeline" && git branch -M main && git remote add origin <your-repo-url> && git push -u origin main`
 2. Commit a few times with meaningful messages (the brief says "commit frequently").
 
 ## C. Databricks Free Edition (30-45 min) - Week 5 deliverables
 1. **Get the code into the workspace:** Workspace -> Create -> *Git folder* -> paste your repo URL.  
    (Fallback: import each file in `src/databricks/` via Workspace -> Import.)
-2. Open `00_setup` -> Run all. It creates `workspace.quake_weather` and the landing Volume.
+2. Open `00_setup` -> Run all. It creates `workspace.seismic_weather` and the landing Volume.
 3. **Test internet access:** open `01_ingest_to_landing` -> Run all.
    - Works -> great, continue.
-   - Network/403 error -> Free Edition limits outbound internet. Use the fallback: Catalog -> `workspace` -> `quake_weather` -> `landing` Volume -> upload the JSON files from your local `landing_zone/usgs` into `usgs/` and `landing_zone/weather` into `weather/`. Then the other notebooks work identically. (Mention this limitation in your video.)
+   - Network/403 error -> Free Edition limits outbound internet. Use the fallback: Catalog -> `workspace` -> `seismic_weather` -> `landing` Volume -> upload the JSON files from your local `landing_zone/usgs` into `usgs/` and `landing_zone/weather` into `weather/`. Then the other notebooks work identically. (Mention this limitation in your video.)
 4. Run `02_bronze`, `03_silver`, `04_gold_star_schema`, `05_quality_checks` in order. All checks should say PASS.
 5. **Create the job:** Jobs & Pipelines -> Create job -> add 6 tasks (type *Notebook*) in the order shown in `resources/databricks_job.json`, each depending on the previous one; set the `01` task parameters (`feed`, `min_magnitude`, `max_events`) and retries = 2; add a schedule (hourly). Click *Run now* once and confirm it succeeds.  
    (Quickest alternative: Databricks CLI `databricks jobs create --json @resources/databricks_job.json` after replacing `<YOUR_EMAIL>`.)

@@ -5,7 +5,7 @@
 
 # COMMAND ----------
 
-CATALOG, SCHEMA = "workspace", "quake_weather"
+CATALOG, SCHEMA = "workspace", "seismic_weather"
 T = lambda name: f"{CATALOG}.{SCHEMA}.{name}"
 q = lambda sql: spark.sql(sql).collect()[0][0]
 

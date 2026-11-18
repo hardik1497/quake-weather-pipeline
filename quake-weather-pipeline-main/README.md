@@ -1,4 +1,4 @@
-# Earthquake & Weather Pipeline (Track A)
+# Seismic & Weather Pipeline (Track A)
 
 End-to-end data platform: **USGS earthquakes -> Open-Meteo weather at each epicentre -> Databricks medallion (Bronze / Silver / Gold) -> star schema -> dashboard**, automated with a scheduled Databricks Job.
 
@@ -11,10 +11,10 @@ Author: _Rehat Singh_ | Platform: Databricks Free Edition |
 ![Databricks Job run history](docs/screenshots/job_runs.png)
 *Scheduled Databricks Job runs completing all six pipeline tasks (`setup` through `quality_checks`) in ~3 minutes.*
 
-![Earthquake & Weather Dashboard KPIs](docs/screenshots/dashboard_kpis.jpg)
-*Earthquake & Weather Dashboard showing total events, average/max magnitude KPIs, weather at epicentre, and top regions.*
+![Seismic & Weather Dashboard KPIs](docs/screenshots/dashboard_kpis.jpg)
+*Seismic & Weather Dashboard showing total events, average/max magnitude KPIs, weather at epicentre, and top regions.*
 
-![Earthquake & Weather Dashboard map and table](docs/screenshots/dashboard_map_table.jpg)
+![Seismic & Weather Dashboard map and table](docs/screenshots/dashboard_map_table.jpg)
 *Global epicentre map and strongest events table with depth, magnitude, temperature, and wind speed.*
 
 ## Data sources (no API key needed)
@@ -59,7 +59,7 @@ Overlapping feeds and USGS revisions are handled at file level (hash / path) and
 ## Databricks pipeline (Week 5)
 | Task | Notebook | What it does |
 |---|---|---|
-| setup | `00_setup` | schema `workspace.quake_weather` + landing Volume |
+| setup | `00_setup` | schema `workspace.seismic_weather` + landing Volume |
 | ingest | `01_ingest_to_landing` | API -> raw JSON in the Volume (retries, backoff) |
 | bronze | `02_bronze` | append-only Delta, raw JSON + lineage; only new files |
 | silver | `03_silver` | explicit schema parse, validation -> `silver_rejected`, `MERGE` dedup |
@@ -77,7 +77,7 @@ Scheduled hourly via [resources/databricks_job.json](resources/databricks_job.js
 ## Dashboard
 The Databricks AI/BI Dashboard is backed by the Gold star schema (`fact_earthquake` and its dimension tables) via [sql/dashboard_queries.sql](sql/dashboard_queries.sql). It provides KPIs for total earthquakes, average magnitude, and max magnitude, alongside a weather-at-epicentre breakdown, top regions, an interactive epicentre map, and a table of the strongest events.
 
-![Earthquake & Weather Dashboard](docs/screenshots/dashboard_kpis.jpg)
+![Seismic & Weather Dashboard](docs/screenshots/dashboard_kpis.jpg)
 
 ## Reliability & security
 * Retries with exponential backoff + jitter, `Retry-After` honoured on HTTP 429; one failed weather lookup never aborts the run.

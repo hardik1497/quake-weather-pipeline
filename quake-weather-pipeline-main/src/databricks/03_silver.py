@@ -12,7 +12,7 @@ from delta.tables import DeltaTable
 from pyspark.sql import functions as F, Window
 from pyspark.sql.types import *
 
-CATALOG, SCHEMA = "workspace", "quake_weather"
+CATALOG, SCHEMA = "workspace", "seismic_weather"
 T = lambda name: f"{CATALOG}.{SCHEMA}.{name}"
 
 usgs_schema = StructType([StructField("features", ArrayType(StructType([

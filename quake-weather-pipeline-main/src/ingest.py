@@ -139,7 +139,7 @@ def utc_stamp() -> str:
 def ingest(args: argparse.Namespace) -> int:
     landing = Path(args.landing_zone)
     session = requests.Session()
-    session.headers["User-Agent"] = "quake-weather-pipeline/1.0 (student project)"
+    session.headers["User-Agent"] = "seismic-weather-pipeline/1.0 (student project)"
     stamp = utc_stamp()
 
     # 1) earthquakes ---------------------------------------------------------

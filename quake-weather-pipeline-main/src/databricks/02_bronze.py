@@ -8,7 +8,7 @@
 
 from pyspark.sql import functions as F
 
-CATALOG, SCHEMA, VOLUME = "workspace", "quake_weather", "landing"
+CATALOG, SCHEMA, VOLUME = "workspace", "seismic_weather", "landing"
 LANDING = f"/Volumes/{CATALOG}/{SCHEMA}/{VOLUME}"
 T = lambda name: f"{CATALOG}.{SCHEMA}.{name}"
 
